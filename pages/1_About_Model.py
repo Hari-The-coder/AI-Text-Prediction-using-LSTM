@@ -1,0 +1,25 @@
+import streamlit as st
+from utils import inject_css, load_resources
+st.set_page_config(page_title="About Model | LSTM Studio", page_icon="🧠", layout="wide")
+inject_css()
+st.title("🧠 About the LSTM model")
+st.markdown("Understand the sequence-learning approach used by this text prediction application.")
+try:
+    model, tokenizer, max_len = load_resources()
+    st.success("Model resources loaded successfully.")
+    c1, c2 = st.columns(2)
+    c1.metric("Vocabulary size", f"{len(tokenizer.word_index):,}")
+    c2.metric("Sequence window", f"{max_len - 1} tokens")
+except Exception as e:
+    st.warning(str(e))
+st.markdown("### What is an LSTM?")
+st.write("Long Short-Term Memory (LSTM) is a recurrent neural network architecture designed to learn patterns in sequential data and retain useful context over time.")
+st.markdown("### Prediction pipeline")
+st.code("Input text → Keras Tokenizer → Integer sequence → Padding → LSTM model → Word scores → Top predictions", language="text")
+st.markdown("### Technologies")
+st.write("- Python")
+st.write("- TensorFlow / Keras")
+st.write("- NumPy")
+st.write("- Streamlit")
+st.write("- Keras Tokenizer and sequence padding")
+st.info("The model's actual training data, layer configuration, and evaluation metrics should be documented from the training notebook; they are not inferred by this interface.")
