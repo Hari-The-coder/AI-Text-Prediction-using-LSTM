@@ -1,4 +1,4 @@
-LSTM Studio – AI Text Prediction: Detailed Project Architecture
+## LSTM Studio – AI Text Prediction: Detailed Project Architecture
 1. Project Overview
 LSTM Studio is an AI-powered next-word prediction application developed using Natural Language Processing (NLP) and Deep Learning. It uses a trained Long Short-Term Memory (LSTM) neural network to understand sequential text patterns and predict the most probable next word based on user input.
 
